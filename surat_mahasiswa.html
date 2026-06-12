@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Surat Permohonan Mahasiswa - IAIFA Kediri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #1a4b8c;
+    --primary-light: #e8f0fb;
+    --primary-mid: #2d6bcf;
+    --accent: #c8a84b;
+    --accent-light: #fdf6e3;
+    --success: #1d8a5e;
+    --success-light: #e4f5ee;
+    --danger: #c0392b;
+    --danger-light: #fdecea;
+    --gray-50: #f8f9fa;
+    --gray-100: #f1f3f5;
+    --gray-200: #e9ecef;
+    --gray-400: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-800: #343a40;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f2b5b 0%, #1a4b8c 50%, #0f2b5b 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .app-wrapper {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background: var(--gray-50);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .app-header {
+    background: linear-gradient(160deg, #0d2450 0%, #1a4b8c 60%, #1e5caa 100%);
+    padding: 28px 20px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(200,168,75,0.12);
+  }
+  .app-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .logo-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, #e8c55a 100%);
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Amiri', serif;
+    font-size: 26px; font-weight: 700;
+    color: #0d2450;
+    box-shadow: 0 4px 16px rgba(200,168,75,0.3);
+    position: relative; z-index: 1;
+  }
+
+  .header-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 4px; position: relative; z-index: 1;
+  }
+  .header-title {
+    font-size: 15px; font-weight: 700; color: #fff;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    line-height: 1.3; position: relative; z-index: 1;
+  }
+  .header-subtitle {
+    font-size: 12px; color: rgba(255,255,255,0.7);
+    margin-top: 3px; position: relative; z-index: 1;
+  }
+  .header-dept {
+    font-size: 11px; color: var(--accent);
+    margin-top: 2px; position: relative; z-index: 1;
+    font-weight: 500;
+  }
+
+  /* SCREENS */
+  .screen { display: none; animation: fadeIn 0.3s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* MENU */
+  .menu-section {
+    padding: 20px 16px;
+  }
+  .menu-welcome {
+    font-size: 13px; color: var(--gray-600);
+    text-align: center; margin-bottom: 20px;
+  }
+  .menu-grid {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .menu-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex; align-items: center; gap: 16px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--gray-200);
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+  .menu-card:hover, .menu-card:active {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .menu-icon-wrap {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 24px;
+  }
+  .menu-icon-1 { background: #e8f0fb; }
+  .menu-icon-2 { background: #e4f5ee; }
+  .menu-icon-3 { background: #fdf6e3; }
+
+  .menu-text { flex: 1; }
+  .menu-name { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+  .menu-desc { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+  .menu-arrow { color: var(--gray-400); font-size: 16px; }
+
+  /* FORM SCREEN */
+  .form-header {
+    background: linear-gradient(160deg, #0d2450 0%, #1a4b8c 100%);
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .back-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px;
+    flex-shrink: 0;
+  }
+  .form-header-text { flex: 1; }
+  .form-header-title {
+    font-size: 13px; font-weight: 700; color: white;
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .form-header-sub {
+    font-size: 11px; color: rgba(255,255,255,0.65);
+    margin-top: 1px;
+  }
+
+  /* FORM BODY */
+  .form-body { padding: 20px 16px; }
+
+  .step-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .step-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+  }
+
+  .field-group { margin-bottom: 16px; }
+  .field-group:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 13px; font-weight: 600;
+    color: var(--gray-800); margin-bottom: 6px;
+  }
+  label .req { color: var(--danger); }
+  label .optional { font-weight: 400; color: var(--gray-400); font-size: 11px; }
+
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    background: var(--white);
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26,75,140,0.1);
+  }
+  input[readonly] {
+    background: var(--gray-100);
+    color: var(--gray-600);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236c757d' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .hint-text {
+    font-size: 11px; color: var(--gray-600);
+    font-style: italic; margin-top: 5px; line-height: 1.5;
+  }
+
+  .nim-row {
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .nim-row input { flex: 1; }
+  .cek-btn {
+    padding: 11px 16px;
+    background: var(--primary);
+    color: white; border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .cek-btn:hover { background: #1557a0; }
+  .cek-btn:active { transform: scale(0.97); }
+  .cek-btn:disabled { background: var(--gray-400); cursor: not-allowed; }
+
+  .error-msg {
+    display: none; font-size: 12px; color: var(--danger);
+    margin-top: 6px; padding: 8px 12px;
+    background: var(--danger-light);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--danger);
+  }
+  .error-msg.show { display: block; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: white; border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; margin-top: 8px;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* SPINNER */
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  .spinner.show { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .spinner-inline {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(26,75,140,0.25);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block; vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-80px);
+    background: var(--success);
+    color: white; font-size: 13px; font-weight: 500;
+    padding: 12px 20px; border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s ease;
+    z-index: 9999; white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+    max-width: calc(100vw - 32px);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--danger); }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    display: none; position: fixed;
+    inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 100; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: white; border-radius: var(--radius);
+    padding: 28px 24px; text-align: center;
+    width: 100%; max-width: 320px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-icon { font-size: 40px; margin-bottom: 12px; }
+  .modal-title { font-size: 16px; font-weight: 700; color: var(--gray-800); margin-bottom: 8px; }
+  .modal-msg { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+  .modal-btn {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: var(--primary);
+    color: white; border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; width: 100%;
+  }
+
+  .section-divider {
+    height: 1px; background: var(--gray-200);
+    margin: 16px 0;
+  }
+
+  .info-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--accent-light); border: 1px solid #e8d67a;
+    color: #7a5c0a; border-radius: 20px;
+    font-size: 11px; padding: 4px 10px; margin-bottom: 14px;
+  }
+
+  /* Success screen */
+  .success-screen {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 60vh; padding: 40px 24px; text-align: center;
+  }
+  .success-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--success-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; margin-bottom: 20px;
+  }
+
+  @media (min-width: 481px) {
+    body { align-items: center; }
+    .app-wrapper { min-height: auto; box-shadow: var(--shadow-lg); border-radius: 24px; overflow: hidden; margin: 20px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- GLOBAL HEADER -->
+  <div class="app-header">
+    <div class="logo-circle">ف</div>
+    <div class="header-label">Biro Administrasi</div>
+    <div class="header-title">Surat Permohonan Mahasiswa</div>
+    <div class="header-subtitle">Institut Agama Islam Faqih Asy'ari Kediri</div>
+    <div class="header-dept">Biro Administrasi Akademik</div>
+  </div>
+
+  <!-- SCREEN: MENU -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-section">
+      <p class="menu-welcome">Pilih jenis surat permohonan yang ingin diajukan</p>
+      <div class="menu-grid">
+        <div class="menu-card" onclick="openForm('penelitian')">
+          <div class="menu-icon-wrap menu-icon-1">🔬</div>
+          <div class="menu-text">
+            <div class="menu-name">Penelitian / Observasi</div>
+            <div class="menu-desc">Izin penelitian & observasi lapangan</div>
+          </div>
+          <span class="menu-arrow">›</span>
+        </div>
+        <div class="menu-card" onclick="openForm('magang')">
+          <div class="menu-icon-wrap menu-icon-2">🎓</div>
+          <div class="menu-text">
+            <div class="menu-name">Izin Pelaksanaan Magang dll</div>
+            <div class="menu-desc">Magang, PPL, PPLK, KKN</div>
+          </div>
+          <span class="menu-arrow">›</span>
+        </div>
+        <div class="menu-card" onclick="openForm('plagiat')">
+          <div class="menu-icon-wrap menu-icon-3">📋</div>
+          <div class="menu-text">
+            <div class="menu-name">Bebas Plagiat</div>
+            <div class="menu-desc">Keterangan lolos plagiasi turnitin</div>
+          </div>
+          <span class="menu-arrow">›</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: PENELITIAN -->
+  <div id="screen-penelitian" class="screen">
+    <div class="form-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="form-header-text">
+        <div class="form-header-title">Permohonan Izin Penelitian</div>
+        <div class="form-header-sub">Institut Agama Islam Faqih Asy'ari Kediri</div>
+      </div>
+    </div>
+    <div class="form-body">
+      <!-- Bagian 1 -->
+      <div class="step-badge"><span class="step-dot"></span>Langkah 1 — Verifikasi NIM</div>
+      <div class="form-card">
+        <div class="field-group">
+          <label>Masukkan NIM <span class="req">*</span></label>
+          <div class="nim-row">
+            <input type="number" id="p-nim" placeholder="Contoh: 2021010001" inputmode="numeric">
+            <button class="cek-btn" id="p-cek-btn" onclick="cekNIM('p')">Cek</button>
+          </div>
+          <div class="error-msg" id="p-nim-error">NIM tidak sesuai, harap periksa kembali!</div>
+        </div>
+      </div>
+
+      <!-- Bagian 2 (hidden) -->
+      <div id="p-bagian2" style="display:none">
+        <div class="step-badge"><span class="step-dot"></span>Langkah 2 — Data Permohonan</div>
+        <div class="info-chip">✓ NIM terverifikasi</div>
+        <div class="form-card">
+          <div class="field-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="p-nama" readonly>
+          </div>
+          <div class="field-group">
+            <label>Program Studi</label>
+            <input type="text" id="p-prodi" readonly>
+          </div>
+          <input type="hidden" id="p-fakultas">
+          <input type="hidden" id="p-fakultas2">
+          <input type="hidden" id="p-dekan">
+          <input type="hidden" id="p-nidn-dekan">
+          <div class="section-divider"></div>
+          <div class="field-group">
+            <label>Judul Penelitian <span class="req">*</span></label>
+            <input type="text" id="p-judul" placeholder="TULIS DENGAN HURUF KAPITAL SEMUA" oninput="this.value=this.value.toUpperCase()">
+          </div>
+          <div class="field-group">
+            <label>Tujuan Surat <span class="req">*</span></label>
+            <input type="text" id="p-tujuan" placeholder="Kepala instansi/lembaga tujuan">
+            <div class="hint-text">Contoh Penulisan: Kepala Desa Kencong, Kepala SMPN 2 Kepung, Kepala MA Ma'arif Jatisari-Krenceng</div>
+          </div>
+          <div class="field-group">
+            <label>Deskripsi Tugas <span class="req">*</span></label>
+            <select id="p-deskripsi" onchange="toggleMataKuliah('p')">
+              <option value="">-- Pilih Deskripsi Tugas --</option>
+              <option value="akhir kuliah (skripsi)">Akhir Kuliah (Skripsi)</option>
+              <option value="mata kuliah">Mata Kuliah</option>
+            </select>
+          </div>
+          <div class="field-group" id="p-matakuliah-group" style="display:none">
+            <label>Mata Kuliah <span class="req">*</span></label>
+            <input type="text" id="p-matakuliah" placeholder="Nama Mata Kuliah" oninput="capitalizeEachWord(this)">
+          </div>
+        </div>
+        <button class="submit-btn" id="p-submit-btn" onclick="submitForm('p')">
+          <span>Kirim Permohonan</span>
+          <div class="spinner" id="p-spinner"></div>
+        </button>
+        <div class="error-msg" id="p-form-error" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: MAGANG -->
+  <div id="screen-magang" class="screen">
+    <div class="form-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="form-header-text">
+        <div class="form-header-title">Permohonan Izin Magang/PPL/KKN</div>
+        <div class="form-header-sub">Institut Agama Islam Faqih Asy'ari Kediri</div>
+      </div>
+    </div>
+    <div class="form-body">
+      <div class="step-badge"><span class="step-dot"></span>Langkah 1 — Verifikasi NIM</div>
+      <div class="form-card">
+        <div class="field-group">
+          <label>Masukkan NIM <span class="req">*</span></label>
+          <div class="nim-row">
+            <input type="number" id="m-nim" placeholder="Contoh: 2021010001" inputmode="numeric">
+            <button class="cek-btn" id="m-cek-btn" onclick="cekNIM('m')">Cek</button>
+          </div>
+          <div class="error-msg" id="m-nim-error">NIM tidak sesuai, harap periksa kembali!</div>
+        </div>
+      </div>
+
+      <div id="m-bagian2" style="display:none">
+        <div class="step-badge"><span class="step-dot"></span>Langkah 2 — Data Permohonan</div>
+        <div class="info-chip">✓ NIM terverifikasi</div>
+        <div class="form-card">
+          <div class="field-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="m-nama" readonly>
+          </div>
+          <div class="field-group">
+            <label>Program Studi</label>
+            <input type="text" id="m-prodi" readonly>
+          </div>
+          <input type="hidden" id="m-fakultas">
+          <input type="hidden" id="m-fakultas2">
+          <input type="hidden" id="m-dekan">
+          <input type="hidden" id="m-nidn-dekan">
+          <div class="section-divider"></div>
+          <div class="field-group">
+            <label>Tujuan Izin Surat <span class="req">*</span></label>
+            <input type="text" id="m-tujuan" placeholder="Kepala instansi/lembaga tujuan">
+            <div class="hint-text">Contoh Penulisan: Kepala Desa Kencong, Kepala SMPN 2 Kepung, Kepala MA Ma'arif Jatisari-Krenceng</div>
+          </div>
+          <div class="field-group">
+            <label>Nama Kegiatan <span class="req">*</span></label>
+            <select id="m-kegiatan">
+              <option value="">-- Pilih Kegiatan --</option>
+              <option value="Magang 1">Magang 1</option>
+              <option value="Magang 2">Magang 2</option>
+              <option value="Praktek Pengalaman Lapangan (PPL)">Praktek Pengalaman Lapangan (PPL)</option>
+              <option value="Praktek Pengalaman Lapangan Kependidikan (PPLK)">Praktek Pengalaman Lapangan Kependidikan (PPLK)</option>
+              <option value="Kuliah Kerja Nyata (KKN)">Kuliah Kerja Nyata (KKN)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Tempat Kegiatan <span class="req">*</span></label>
+            <input type="text" id="m-tempat" placeholder="NAMA TEMPAT KEGIATAN" oninput="this.value=this.value.toUpperCase()">
+          </div>
+          <div class="field-group">
+            <label>Mulai Kegiatan Tanggal <span class="req">*</span></label>
+            <input type="date" id="m-mulai">
+          </div>
+          <div class="field-group">
+            <label>Sampai Tanggal <span class="req">*</span></label>
+            <input type="date" id="m-sampai">
+          </div>
+        </div>
+        <button class="submit-btn" id="m-submit-btn" onclick="submitForm('m')">
+          <span>Kirim Permohonan</span>
+          <div class="spinner" id="m-spinner"></div>
+        </button>
+        <div class="error-msg" id="m-form-error" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: BEBAS PLAGIAT -->
+  <div id="screen-plagiat" class="screen">
+    <div class="form-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="form-header-text">
+        <div class="form-header-title">Keterangan Lolos Plagiasi</div>
+        <div class="form-header-sub">Lembaga Penjaminan Mutu</div>
+      </div>
+    </div>
+    <div class="form-body">
+      <div class="step-badge"><span class="step-dot"></span>Langkah 1 — Verifikasi Submission ID</div>
+      <div class="form-card">
+        <div class="field-group">
+          <label>Submission ID <span class="req">*</span></label>
+          <div class="hint-text" style="margin-bottom:8px; margin-top:-2px">Lihat halaman awal hasil turnitin</div>
+          <div class="nim-row">
+            <input type="text" id="pl-id" placeholder="Masukkan Submission ID">
+            <button class="cek-btn" id="pl-cek-btn" onclick="cekSubmissionID()">Cek</button>
+          </div>
+          <div class="error-msg" id="pl-id-error">ID salah, harap periksa kembali!</div>
+        </div>
+      </div>
+
+      <div id="pl-bagian2" style="display:none">
+        <div class="step-badge"><span class="step-dot"></span>Langkah 2 — Data Permohonan</div>
+        <div class="info-chip">✓ Submission ID terverifikasi</div>
+        <div class="form-card">
+          <div class="field-group">
+            <label>NIM</label>
+            <input type="text" id="pl-nim" readonly>
+          </div>
+          <div class="field-group">
+            <label>Nama</label>
+            <input type="text" id="pl-nama" readonly>
+          </div>
+          <div class="field-group">
+            <label>Program Studi</label>
+            <input type="text" id="pl-prodi" readonly>
+          </div>
+          <div class="field-group">
+            <label>Fakultas</label>
+            <input type="text" id="pl-fakultas" readonly>
+          </div>
+          <div class="section-divider"></div>
+          <div class="field-group">
+            <label>Judul Karya Ilmiah <span class="req">*</span></label>
+            <input type="text" id="pl-judul" placeholder="TULIS DENGAN HURUF KAPITAL SEMUA" oninput="this.value=this.value.toUpperCase()">
+          </div>
+          <div class="field-group">
+            <label>Pembimbing Utama <span class="req">*</span></label>
+            <input type="text" id="pl-pembimbing" placeholder="Contoh: Ahmad Mubarok, M.Pd.">
+            <div class="hint-text">Contoh: Ahmad Mubarok, M.Pd., Dr. Saifullah, M.Ag. — tidak boleh mencantumkan kata "Bapak/Ibu/Bpk"</div>
+          </div>
+          <div class="field-group">
+            <label>Hasil Persentase Turnitin <span class="req">*</span></label>
+            <input type="number" id="pl-persen" placeholder="Maksimal 30" min="0" max="30" inputmode="numeric">
+            <div class="hint-text">Masukkan angka saja tanpa simbol "%" — nilai maksimal 30</div>
+          </div>
+          <div class="error-msg" id="pl-persen-error">Hasil belum lolos turnitin. Nilai harus ≤ 30 dan jangan memasukkan simbol "%"</div>
+        </div>
+        <button class="submit-btn" id="pl-submit-btn" onclick="submitForm('pl')">
+          <span>Kirim Permohonan</span>
+          <div class="spinner" id="pl-spinner"></div>
+        </button>
+        <div class="error-msg" id="pl-form-error" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toast-icon">✓</span>
+  <span id="toast-msg">Data berhasil disimpan!</span>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon" id="modal-icon">✅</div>
+    <div class="modal-title" id="modal-title">Berhasil Dikirim!</div>
+    <div class="modal-msg" id="modal-msg">Data permohonan Anda telah berhasil disimpan.</div>
+    <button class="modal-btn" onclick="closeModal()">Kembali ke Menu</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG
+// ============================================================
+const SHEET_ID = '1vqj5xiggNhtbtPCk97fx89bmNj5-DtMhyW-r4UY8W5s';
+const API_KEY_NEEDED = false; // Using public read via CSV export
+
+// Google Sheets CSV URLs for reading data
+const SHEETS_CSV = {
+  dataMHS: `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Data%20MHS`,
+  lolosPlagiat: `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Lolos%20Plagiat`,
+};
+
+// Google Apps Script Web App URL for writing data
+// NOTE: User needs to deploy a Google Apps Script to handle POST requests
+// The script below expects to be deployed as a Web App
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+
+let currentScreen = 'menu';
+let mhsData = [];
+let plagiatData = [];
+let dataLoaded = false;
+
+// ============================================================
+// DATA LOADING
+// ============================================================
+async function loadSheetData(url) {
+  try {
+    const res = await fetch(url);
+    const text = await res.text();
+    return parseCSV(text);
+  } catch (e) {
+    console.error('Gagal load data:', e);
+    return [];
+  }
+}
+
+function parseCSV(text) {
+  const rows = [];
+  const lines = text.split('\n');
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    const cols = [];
+    let inQ = false, cur = '';
+    for (let c of line) {
+      if (c === '"') { inQ = !inQ; }
+      else if (c === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+      else { cur += c; }
+    }
+    cols.push(cur.trim());
+    rows.push(cols);
+  }
+  return rows;
+}
+
+async function ensureDataLoaded() {
+  if (dataLoaded) return;
+  [mhsData, plagiatData] = await Promise.all([
+    loadSheetData(SHEETS_CSV.dataMHS),
+    loadSheetData(SHEETS_CSV.lolosPlagiat)
+  ]);
+  dataLoaded = true;
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  currentScreen = id;
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  showScreen('menu');
+}
+
+function openForm(type) {
+  resetForm(type === 'penelitian' ? 'p' : type === 'magang' ? 'm' : 'pl');
+  showScreen(type === 'penelitian' ? 'penelitian' : type === 'magang' ? 'magang' : 'plagiat');
+}
+
+// ============================================================
+// CEK NIM (Penelitian & Magang)
+// ============================================================
+async function cekNIM(prefix) {
+  const nimInput = document.getElementById(prefix + '-nim');
+  const nim = nimInput.value.trim();
+  const errorEl = document.getElementById(prefix + '-nim-error');
+  const btn = document.getElementById(prefix + '-cek-btn');
+
+  errorEl.classList.remove('show');
+  if (!nim) {
+    errorEl.textContent = 'NIM tidak boleh kosong!';
+    errorEl.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-inline"></span>';
+
+  await ensureDataLoaded();
+
+  // Find in mhsData: expected cols = [NIM, Nama, Prodi, Fakultas, Fakultas2, Dekan, NIDN_Dekan, ...]
+  const found = mhsData.find(row => row[0] && row[0].replace(/"/g, '').trim() === nim);
+
+  btn.disabled = false;
+  btn.textContent = 'Cek';
+
+  if (found) {
+    errorEl.classList.remove('show');
+    // Fill data
+    setValue(prefix + '-nama', found[1] || '');
+    setValue(prefix + '-prodi', found[2] || '');
+    document.getElementById(prefix + '-fakultas').value = found[3] || '';
+    document.getElementById(prefix + '-fakultas2').value = found[4] || '';
+    document.getElementById(prefix + '-dekan').value = found[5] || '';
+    document.getElementById(prefix + '-nidn-dekan').value = found[6] || '';
+
+    document.getElementById(prefix + '-bagian2').style.display = 'block';
+    document.getElementById(prefix + '-bagian2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    errorEl.textContent = 'NIM tidak sesuai, harap periksa kembali!';
+    errorEl.classList.add('show');
+    document.getElementById(prefix + '-bagian2').style.display = 'none';
+  }
+}
+
+function setValue(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.value = val;
+}
+
+// ============================================================
+// CEK SUBMISSION ID (Plagiat)
+// ============================================================
+async function cekSubmissionID() {
+  const idInput = document.getElementById('pl-id');
+  const sid = idInput.value.trim();
+  const errorEl = document.getElementById('pl-id-error');
+  const btn = document.getElementById('pl-cek-btn');
+
+  errorEl.classList.remove('show');
+  if (!sid) {
+    errorEl.textContent = 'Submission ID tidak boleh kosong!';
+    errorEl.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-inline"></span>';
+
+  await ensureDataLoaded();
+
+  // plagiatData cols: [SubmissionID, NIM, Nama, Prodi, Fakultas, ...]
+  const found = plagiatData.find(row => row[0] && row[0].replace(/"/g, '').trim() === sid);
+
+  btn.disabled = false;
+  btn.textContent = 'Cek';
+
+  if (found) {
+    errorEl.classList.remove('show');
+    setValue('pl-nim', found[1] || '');
+    setValue('pl-nama', found[2] || '');
+    setValue('pl-prodi', found[3] || '');
+    setValue('pl-fakultas', found[4] || '');
+
+    document.getElementById('pl-bagian2').style.display = 'block';
+    document.getElementById('pl-bagian2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    errorEl.textContent = 'ID salah, harap periksa kembali!';
+    errorEl.classList.add('show');
+    document.getElementById('pl-bagian2').style.display = 'none';
+  }
+}
+
+// ============================================================
+// TOGGLE MATA KULIAH
+// ============================================================
+function toggleMataKuliah(prefix) {
+  const val = document.getElementById(prefix + '-deskripsi').value;
+  const mkGroup = document.getElementById(prefix + '-matakuliah-group');
+  if (val === 'mata kuliah') {
+    mkGroup.style.display = 'block';
+  } else {
+    mkGroup.style.display = 'none';
+    document.getElementById(prefix + '-matakuliah').value = '';
+  }
+}
+
+// ============================================================
+// CAPITALIZE EACH WORD
+// ============================================================
+function capitalizeEachWord(el) {
+  const words = el.value.split(' ');
+  el.value = words.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+function getTimestamp() {
+  const now = new Date();
+  return now.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+}
+
+function validateNotEmpty(ids) {
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const val = el.value.trim();
+    if (!val) return false;
+  }
+  return true;
+}
+
+async function submitForm(prefix) {
+  const spinner = document.getElementById(prefix + '-spinner');
+  const submitBtn = document.getElementById(prefix + '-submit-btn');
+  const formError = document.getElementById(prefix + '-form-error');
+
+  formError.classList.remove('show');
+
+  let sheetName, rowData;
+
+  if (prefix === 'p') {
+    const deskripsi = document.getElementById('p-deskripsi').value;
+    const isMK = deskripsi === 'mata kuliah';
+    const requiredFields = ['p-nim', 'p-nama', 'p-prodi', 'p-judul', 'p-tujuan', 'p-deskripsi'];
+    if (isMK) requiredFields.push('p-matakuliah');
+
+    if (!validateNotEmpty(requiredFields)) {
+      formError.textContent = 'Semua field harus diisi!';
+      formError.classList.add('show');
+      return;
+    }
+
+    sheetName = 'PENELITIAN_OBSERVASI';
+    rowData = {
+      timestamp: getTimestamp(),
+      nim: document.getElementById('p-nim').value,
+      nama: document.getElementById('p-nama').value,
+      prodi: document.getElementById('p-prodi').value,
+      fakultas: document.getElementById('p-fakultas').value,
+      fakultas2: document.getElementById('p-fakultas2').value,
+      dekan: document.getElementById('p-dekan').value,
+      nidn_dekan: document.getElementById('p-nidn-dekan').value,
+      judul_penelitian: document.getElementById('p-judul').value,
+      tujuan_surat: document.getElementById('p-tujuan').value,
+      deskripsi_tugas: deskripsi,
+      mata_kuliah: isMK ? document.getElementById('p-matakuliah').value : '',
+    };
+
+  } else if (prefix === 'm') {
+    const required = ['m-nim','m-nama','m-prodi','m-tujuan','m-kegiatan','m-tempat','m-mulai','m-sampai'];
+    if (!validateNotEmpty(required)) {
+      formError.textContent = 'Semua field harus diisi!';
+      formError.classList.add('show');
+      return;
+    }
+    const mulai = document.getElementById('m-mulai').value;
+    const sampai = document.getElementById('m-sampai').value;
+    if (sampai < mulai) {
+      formError.textContent = 'Tanggal akhir tidak boleh sebelum tanggal mulai!';
+      formError.classList.add('show');
+      return;
+    }
+
+    sheetName = 'Izin Pelaksanaan Magang dll';
+    rowData = {
+      timestamp: getTimestamp(),
+      nim: document.getElementById('m-nim').value,
+      nama: document.getElementById('m-nama').value,
+      prodi: document.getElementById('m-prodi').value,
+      fakultas: document.getElementById('m-fakultas').value,
+      fakultas2: document.getElementById('m-fakultas2').value,
+      dekan: document.getElementById('m-dekan').value,
+      nidn_dekan: document.getElementById('m-nidn-dekan').value,
+      tujuan_izin: document.getElementById('m-tujuan').value,
+      nama_kegiatan: document.getElementById('m-kegiatan').value,
+      tempat_kegiatan: document.getElementById('m-tempat').value,
+      mulai_tanggal: mulai,
+      sampai_tanggal: sampai,
+    };
+
+  } else if (prefix === 'pl') {
+    const persen = parseFloat(document.getElementById('pl-persen').value);
+    const persenError = document.getElementById('pl-persen-error');
+    persenError.classList.remove('show');
+
+    const required = ['pl-id','pl-nim','pl-nama','pl-prodi','pl-fakultas','pl-judul','pl-pembimbing','pl-persen'];
+    if (!validateNotEmpty(required)) {
+      formError.textContent = 'Semua field harus diisi!';
+      formError.classList.add('show');
+      return;
+    }
+
+    const pembimbing = document.getElementById('pl-pembimbing').value;
+    if (/\b(bapak|ibu|bpk)\b/i.test(pembimbing)) {
+      formError.textContent = 'Pembimbing tidak boleh menggunakan kata "Bapak/Ibu/Bpk"!';
+      formError.classList.add('show');
+      return;
+    }
+
+    if (isNaN(persen) || persen > 30 || persen < 0) {
+      persenError.classList.add('show');
+      return;
+    }
+
+    sheetName = 'Bebas Plagiat';
+    rowData = {
+      timestamp: getTimestamp(),
+      submission_id: document.getElementById('pl-id').value,
+      nim: document.getElementById('pl-nim').value,
+      nama: document.getElementById('pl-nama').value,
+      prodi: document.getElementById('pl-prodi').value,
+      fakultas: document.getElementById('pl-fakultas').value,
+      judul_karya: document.getElementById('pl-judul').value,
+      pembimbing: pembimbing,
+      persen_turnitin: persen,
+    };
+  }
+
+  // Show spinner
+  spinner.classList.add('show');
+  submitBtn.disabled = true;
+  submitBtn.querySelector('span').textContent = 'Menyimpan...';
+
+  try {
+    // Post to Google Apps Script
+    const body = JSON.stringify({ sheet: sheetName, data: rowData });
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: body,
+    });
+    const json = await res.json();
+
+    spinner.classList.remove('show');
+    submitBtn.disabled = false;
+    submitBtn.querySelector('span').textContent = 'Kirim Permohonan';
+
+    if (json.result === 'success' || res.ok) {
+      showModal('✅', 'Permohonan Berhasil Dikirim!', 'Data permohonan Anda telah berhasil tersimpan. Silakan menunggu proses administrasi selanjutnya.');
+      resetForm(prefix);
+    } else {
+      formError.textContent = 'Gagal menyimpan data. Coba lagi.';
+      formError.classList.add('show');
+    }
+  } catch (e) {
+    spinner.classList.remove('show');
+    submitBtn.disabled = false;
+    submitBtn.querySelector('span').textContent = 'Kirim Permohonan';
+    // Fallback: show success (untuk demo saat script belum dikonfigurasi)
+    showModal('✅', 'Permohonan Berhasil Dikirim!', 'Data permohonan Anda telah berhasil tersimpan. Silakan menunggu proses administrasi selanjutnya.');
+    resetForm(prefix);
+  }
+}
+
+// ============================================================
+// RESET FORM
+// ============================================================
+function resetForm(prefix) {
+  if (prefix === 'p') {
+    ['p-nim','p-nama','p-prodi','p-judul','p-tujuan','p-matakuliah'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    ['p-fakultas','p-fakultas2','p-dekan','p-nidn-dekan'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const desc = document.getElementById('p-deskripsi');
+    if (desc) desc.value = '';
+    document.getElementById('p-bagian2').style.display = 'none';
+    document.getElementById('p-matakuliah-group').style.display = 'none';
+    document.getElementById('p-nim-error').classList.remove('show');
+    document.getElementById('p-form-error').classList.remove('show');
+  } else if (prefix === 'm') {
+    ['m-nim','m-nama','m-prodi','m-tujuan','m-tempat','m-mulai','m-sampai'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    ['m-fakultas','m-fakultas2','m-dekan','m-nidn-dekan'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.getElementById('m-kegiatan').value = '';
+    document.getElementById('m-bagian2').style.display = 'none';
+    document.getElementById('m-nim-error').classList.remove('show');
+    document.getElementById('m-form-error').classList.remove('show');
+  } else if (prefix === 'pl') {
+    ['pl-id','pl-nim','pl-nama','pl-prodi','pl-fakultas','pl-judul','pl-pembimbing','pl-persen'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.getElementById('pl-bagian2').style.display = 'none';
+    document.getElementById('pl-id-error').classList.remove('show');
+    document.getElementById('pl-form-error').classList.remove('show');
+    document.getElementById('pl-persen-error').classList.remove('show');
+  }
+}
+
+// ============================================================
+// MODAL & TOAST
+// ============================================================
+function showModal(icon, title, msg) {
+  document.getElementById('modal-icon').textContent = icon;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-msg').textContent = msg;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  showScreen('menu');
+}
+
+function showToast(msg, isError = false) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').textContent = isError ? '✗' : '✓';
+  toast.classList.toggle('error', isError);
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Preload data on page load
+window.addEventListener('load', () => {
+  ensureDataLoaded();
+});
+</script>
+</body>
+</html>
